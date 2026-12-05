@@ -167,6 +167,27 @@ def simulation_fixture(code, log):
     log.write_text("\n".join(checks), encoding="utf-8")
 
 
+def audit_decisions(code, protocol, run, output):
+    # The archived decision tool requires writing inside its own directory.
+    # Copy it into a temporary location so the verified archive stays intact.
+    with tempfile.TemporaryDirectory(prefix=".decision-audit-", dir=output.parent) as temp:
+        analysis = shutil.copytree(code / "analysis", Path(temp) / "analysis")
+        sidecar = analysis / "interpretation_rules.sha256"
+        if not sidecar.is_file():
+            # The published count-code ZIP omits the sidecar. Its two recorded
+            # reports bind the exact rule bytes used for the original decisions.
+            records = [json.loads((analysis / "recorded" / name).read_text(encoding="utf-8"))
+                       for name in ("audit_manifest.json", "decision.json")]
+            expected = records[0]["rules_sha256"]
+            if expected != records[1]["rules_sha256"] or sha256(analysis / "interpretation_rules.json") != expected:
+                raise ValueError("Archived interpretation rules do not match both published receipts")
+            sidecar.write_text(expected + "  interpretation_rules.json\n", encoding="ascii")
+        target = analysis / "regenerated"
+        run_python(analysis / "audit_simulation_decision.py", "final", "--protocol", protocol,
+                   "--run", run, "--out", target, cwd=code)
+        target.rename(output)
+
+
 def report_simulation(code, run, target):
     code = code.resolve()
     protocol = code / "protocol"
@@ -180,8 +201,7 @@ def report_simulation(code, run, target):
         (output / "status.json").write_text(status, encoding="utf-8")
         run_python(protocol / "report/threshold_report.py", "--grid", protocol / "design/grid.csv",
                    "--run", run, "--out", output / "thresholds", cwd=code)
-        run_python(code / "analysis/audit_simulation_decision.py", "final", "--protocol", protocol,
-                   "--run", run, "--out", output / "decision", cwd=code)
+        audit_decisions(code, protocol, run, output / "decision")
         run_python(code / "reporting/render_final_figures.py", "--protocol", protocol, "--run", run,
                    "--out", output / "figures", cwd=code)
 

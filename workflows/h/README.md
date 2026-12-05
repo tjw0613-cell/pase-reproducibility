@@ -19,6 +19,10 @@ The v2 targets use version 2.0.0 of the simulation protocol. Revised v3.0 runs
 require their own published protocol and frozen analysis inputs. See the v3.0
 review package for that scope. The Snakemake targets do not start v3.0 draws.
 
+For the v2 decision audit, Snakemake checks the rule hash recorded in the two
+published audit outputs and reconstructs the missing checksum file in a
+temporary analysis directory. The archive and its extracted copy are preserved.
+
 ## Install with the pinned Docker environment
 
 From the repository root, run the following commands in a POSIX-compatible shell.
