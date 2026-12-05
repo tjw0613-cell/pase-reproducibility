@@ -5,7 +5,8 @@ separate from generating new simulated cohorts or fitting the raw RNA data.
 
 | Task | Material | Version and scope |
 |---|---|---|
-| Use `pase.associate()` | [PASE software](https://github.com/tjw0613-cell/pase-software), [PyPI 1.1.0](https://pypi.org/project/pase-framework/1.1.0/) | Software 1.1.0 is the version used in the archived study. Later documentation releases do not change that version identity. |
+| Use `pase.associate()` | [PASE software](https://github.com/tjw0613-cell/pase-software), [PyPI 1.2.0](https://pypi.org/project/pase-framework/1.2.0/) | Version 1.2.0 matches the paper's order for scoring and gating. The earlier results archive contains version 1.1.0. |
+| Run and verify the manuscript workflow | [Snakemake guide](workflows/h/README.md), [public API example](workflows/h/public_api_example.py) | From verified GEO inputs to patient effects and figures. The guide includes locked dependencies and lists the available simulation targets. |
 | Inspect the simulation plan | [Protocol DOI 10.5281/zenodo.24010816](https://doi.org/10.5281/zenodo.24010816) | Protocol 2.0.0, publicly archived before the formal count simulations. This is a protocol, not the completed results. |
 | Recompute reports from stored formal simulations | [Results DOI 10.5281/zenodo.24015713](https://doi.org/10.5281/zenodo.24015713) | Five ZIPs listed below; 293 conditions and 3,302,000 cohorts. Includes the balanced native benchmark and 15-gene RNA analyses. |
 | Rebuild current manuscript artwork | [Current figure guide](FIGURES.md) | Current repository targets use the revised figure sources. The 6 November archive preserves earlier layouts. |
@@ -13,11 +14,9 @@ separate from generating new simulated cohorts or fitting the raw RNA data.
 | Reproduce the later gene controls | `Supplementary_Data_S1.zip`, submitted with the manuscript | Detection-matched gene controls; not included in results DOI 24015713. |
 | Reproduce the later unequal-yield native benchmark | `Supplementary_Data_S2.zip`, submitted with the manuscript | Three scenarios of 500 cohorts each; not included in results DOI 24015713 or the 293-condition formal count study. |
 
-The earlier [archive 23032874](https://doi.org/10.5281/zenodo.23032874) is a
-historical resource. It is not the software 1.1.0 or revised formal-results
-archive. The subsequent results record and the original protocol have distinct
-version DOIs, even though Zenodo places them in one version series. Cite each
-specific DOI for its own contents.
+The [historical archive 23032874](https://doi.org/10.5281/zenodo.23032874)
+contains the earlier Gaussian and targeted count results. Cite the specific DOI
+for the later results and for the simulation protocol.
 
 ## Obtain and verify the published results
 

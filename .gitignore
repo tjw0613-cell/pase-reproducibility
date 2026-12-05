@@ -9,3 +9,4 @@ private_cache/
 verification_report.json
 current_figures/__pycache__/
 downloads/
+.snakemake/

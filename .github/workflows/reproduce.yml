@@ -5,7 +5,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  workflow-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --platform linux/amd64 -t pase-repro-check .
+      - run: docker run --rm --platform linux/amd64 -v "$PWD:/pase" pase-repro-check --cores 2 -n all
+
   figures:
     strategy:
       fail-fast: false

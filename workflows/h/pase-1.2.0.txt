@@ -1,0 +1,2 @@
+# Universal wheel from the official PyPI 1.2.0 release.
+pase-framework==1.2.0 --hash=sha256:f5b7914c61e3228d1a0159a6b9df2c4e016f8726a6ae63082f0deb8d77ab8b29

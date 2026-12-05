@@ -1,25 +1,22 @@
 # PASE manuscript reproduction
 
-Rebuild the figures for the **9 November 2026 revised manuscript**, or follow
-the archived workflows to recompute its core analyses. For the general
-`pase.associate()` API, use the separate
+Reproduce the PASE analyses from GEO counts and published simulation results,
+or rebuild the manuscript's saved figure layouts. For the reusable
+`pase.associate()` package, see the separate
 [software repository](https://github.com/tjw0613-cell/pase-software).
 
 ## Choose a task
 
 | Task | Start here |
 |---|---|
+| Run the analysis and figure workflow | [Snakemake and locked environments](workflows/h/README.md). |
+| Refit the main analysis through the public API | Run `snakemake --cores 3 api` or follow the [example instructions](workflows/h/README.md#reproduce-the-main-result-with-the-public-api). |
 | Rebuild Figures 1–6 and S1–S2 | The commands below; all required figure inputs are included. |
 | Inspect each panel's source and construction | [FIGURES.md](FIGURES.md) and [current_figures](current_figures/). |
 | Recompute the completed 293-condition simulation or balanced count benchmark | [ARCHIVES.md](ARCHIVES.md), using results DOI [24015713](https://doi.org/10.5281/zenodo.24015713). |
 | Read the protocol archived before the formal simulation | Protocol DOI [24010816](https://doi.org/10.5281/zenodo.24010816). |
 | Rerun the primary RNA analysis from GEO counts | [RNA download and analysis guide](workflows/rna/README.md). |
-| Rerun the later detection-matched controls or unequal-yield memento extension | Supplementary Data S1 and S2 supplied with the manuscript; see [ARCHIVES.md](ARCHIVES.md). These are not included in DOI 24015713. |
-
-The previous repository revision was prepared before the formal simulation.
-Its `fig3` and `fig4` targets stopped without drawing a figure. The current
-targets use completed results. Earlier repository history remains available
-in Git; earlier drawings must not be used as the current manuscript figures.
+| Rerun the later detection-matched controls or unequal-yield memento extension | See the Supplementary Data S1 and S2 entries in [ARCHIVES.md](ARCHIVES.md). |
 
 ## Install
 
@@ -64,13 +61,12 @@ panel data in Origin requires the separate editable artwork supplied to the
 authors. See [FIGURES.md](FIGURES.md) for the distinction between panel
 recomposition, plotting saved estimates and recomputing analyses.
 
-All distributed inputs are checked against SHA-256 manifests before use.
+Figure inputs are checked against SHA-256 manifests before use.
 `python scripts/check_delivery.py` checks a relocated copy, including Figures
 3/4, all eight PDF outputs and input-tampering protection. GitHub Actions runs
 the checks on Linux, macOS and Windows; the status of each actual run is shown
 in [Actions](https://github.com/tjw0613-cell/pase-reproducibility/actions).
-An intact input package or a passing figure check does not by itself verify a
-fresh raw-data analysis.
+Use the `rna` Snakemake target to verify freshly extracted data and fits.
 
 ## Versions and citation
 
