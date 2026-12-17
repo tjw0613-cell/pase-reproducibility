@@ -1,4 +1,6 @@
-# Reproduce the RNA analyses and simulation outputs
+# RNA and original simulation workflow
+
+For December revision targets, see the [revision guide](../v3/README.md). The saved-panel targets here use the six main figures and two supplementary figures of 9 November 2026.
 
 Use Snakemake from the repository root. The workflow obtains the published GEO
 supplements, checks each expected member by SHA-256, builds full-gene myeloid
@@ -15,9 +17,9 @@ with the deposited values. GEO input files remain outside Git.
 | `regenerate_v2` | Starts or resumes a fresh v2 simulation, verifies the public protocol and checks grid completion, then generates reports. Requires the original CUDA runtime configuration and substantial computing resources. |
 | `full_v2` | Runs the RNA analysis, a fresh v2 simulation and reports, and the saved manuscript figure composition. |
 
-The v2 targets use version 2.0.0 of the simulation protocol. Revised v3.0 runs
-require their own published protocol and frozen analysis inputs. See the v3.0
-review package for that scope. The Snakemake targets do not start v3.0 draws.
+The v2 targets use version 2.0.0 of the simulation protocol. The
+[v3.0 workflow](../v3/README.md) verifies the revision supplements, redraws
+source-backed results and can repeat a complete v3.0 interval-study case.
 
 For the v2 decision audit, Snakemake checks the rule hash recorded in the two
 published audit outputs and reconstructs the missing checksum file in a

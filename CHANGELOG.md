@@ -1,5 +1,12 @@
 # Changes
 
+## workflow-v3.0.0 (17 December 2026)
+
+- Connect RNA refitting, v3 protocol and result checks, Box 2, a selected formal condition and revision figures to Snakemake.
+- Pin the Python environment with hashes and separate public-only commands from targets that use manuscript files.
+- Verify all release files, the five required supplements and the public protocol before use.
+- Keep the historical v2 and saved-layout entry points.
+
 ## 2026.11.10
 
 - Connected all eight current manuscript figures, including the completed

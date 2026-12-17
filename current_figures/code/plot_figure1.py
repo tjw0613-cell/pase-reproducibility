@@ -131,7 +131,7 @@ for ci,cx in enumerate([116,135,154]):
     for j,dx in enumerate([-4,0,4]):person(cx+dx,21,PC[j],.55)
     for dx,dy,s,c in [(-4,14,3.3,PC[0]),(0,16,2.1,PC[1]),(4,12.8,1.35,PC[2])]:
         canvas.plot(cx+dx,dy,'o',color=c,ms=s,mec=INK,mew=.2)
-txt(135,7.5,'Fig. 6',7.5,ha='center')
+txt(135,7.5,'Figs. 6–7',7.5,ha='center')
 canvas.plot([90,90],[35.8,31.6],color=GRAY,lw=.7);canvas.plot([46,135],[31.6,31.6],color=GRAY,lw=.7)
 arrow((46,31.6),(46,30.5));arrow((135,31.6),(135,30.5))
 
@@ -154,8 +154,8 @@ ti=Image.open(OUT/'Figure_1.tiff')
 caption=('Figure 1. Patient-level association workflow. '
 '(A) Identical schematic cells are pooled or analysed within patients after depth adjustment; colours and shapes identify patients. '
 '(B) Equal-patient t, REML–HKSJ and empirical Bayes target the mean patient correlation, a population Fisher-scale mean and individual patient effects, respectively; equal point areas, weight-proportional square areas and shrinkage arrows illustrate the summaries, while dashed lines mark the labelled means and separate ticks mark zero. '
-'The report icons denote method-eligible patients, excluded patients and warnings; PASE 1.1.0 defaults to descriptive output below 6 eligible patients and warns below 20 or when the full interval width exceeds 0.2, with these configurable defaults remaining reporting choices rather than validated adequacy thresholds. '
-'(C) Benchmarks (Figures 2–5) and the three-cohort HNSCC application (Figure 6) evaluate and illustrate the workflow; all geometry is schematic, and the summary positions in B are not calculated from the cells in A.')
+'The report icons denote method-eligible patients, excluded patients and warnings; PASE 1.2.0 defaults to descriptive output below 6 eligible patients and warns below 20 or when the full interval width exceeds 0.2, with these configurable defaults remaining reporting choices rather than validated adequacy thresholds. '
+'(C) Benchmarks (Figures 2–5) and the three-cohort HNSCC application (Figures 6 and 7) evaluate and illustrate the workflow; all geometry is schematic, and the summary positions in B are not calculated from the cells in A.')
 (OUT/'Figure_1_caption.txt').write_text(caption+'\n',encoding='utf-8')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for name in ['schematic_cell_geometry.csv','schematic_summary_geometry.csv']:(OUT/name).write_bytes((OLD/name).read_bytes())

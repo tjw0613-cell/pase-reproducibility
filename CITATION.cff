@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Cite this repository release for figure construction; cite the version-specific protocol and results DOIs in VERSION_MAP.md separately."
+message: "Cite this repository release for the computational workflow. Cite the protocol and results DOIs in VERSION_MAP.md separately."
 type: software
-title: "PASE manuscript reproduction: revised figure construction and analysis archive guide"
-version: "2026.11.10"
-date-released: 2026-11-10
-url: "https://github.com/tjw0613-cell/pase-reproducibility/releases/tag/v2026.11.10"
+title: "PASE manuscript reproduction: Snakemake workflow for GEO refitting, simulation verification and figures"
+version: "3.0.0"
+date-released: 2026-12-17
+url: "https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.0"
 repository-code: "https://github.com/tjw0613-cell/pase-reproducibility"
 authors:
   - family-names: Tang

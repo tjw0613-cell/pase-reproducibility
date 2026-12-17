@@ -1,4 +1,25 @@
-# Current figure and source map
+# Figure sources
+
+The 17 December 2026 revision has seven main figures and 29 supplementary figures. The `figures_v3` target redraws Figure 5E–F and Figure 7. The `tables_v3` target rebuilds Figure S10. The historical `reproduce.py all` command reconstructs the 9 November layouts for Figures 1–6 and S1–S2. Neither command set recreates the full December artwork.
+
+## December submission
+
+* `figures_v3` verifies the S3 and S6 archives. Figure 5E–F uses the paired screen, the largest-patient omission and source values. Figure 7 combines stored estimates and checks the synthesis. The PDF, SVG and source records are in `outputs/workflow/v3/figures/`.
+* `tables_v3` uses the Figure S10 script from the editable submission sources, with explicit input and output paths. Panel A counts opposite signs among pairs called by both procedures. Panel B compares the effect of omitting the highest-yield patient among discordant calls. PDF, SVG, PNG and the source table are in `outputs/workflow/v3/tables/S10/`.
+* `revision_v3` also generates a check plot from refitted RNA data. The manuscript figures use their specified saved sources. Fonts and file metadata can vary across systems.
+
+| Supplement | Material and scope |
+| --- | --- |
+| S1 | Detection-matched gene controls in three cohorts. |
+| S2 | Native memento benchmark with unequal cell yields, 500 cohorts in each of three scenarios. |
+| S3 | Gene-pair screen, cell states, score sensitivity, gating, patient diagnostics and external blood controls. Read `Reproduce/README.md` for the offline checks, inputs and separate analysis steps. `G_doublets/` reports sensitivity to predicted doublets. |
+| S4 | Locally verified v3.0 protocol, execution records and original summary tables. The interval comparison has 86 completed designs and four additional reference estimates that reached the precision cap. The independent validation has 126 designs. |
+| S5 | Prespecified reference pairs in an independent lung tumour cohort (GSE127465). |
+| S6 | Figure 5E–F sources, random-slope sensitivity and Windows process diagnostics. `Revision_tables/` reconciles benchmark results across S4, S7 and S8, timing tasks and shared blood controls. `Planning/` and `Lineage/` contain post hoc analyses. |
+| S7 | Linux scCOSMiX rerun on the same benchmark inputs. Use this run for inference. |
+| S8 | Reassessment of the 5,500 saved BOBYQA fits under a rule that retains testable singular fits. The empirical screen in S3 kept the original rule. |
+
+## Historical November layouts
 
 The figure inputs correspond to the revised manuscript of **9 November 2026**.
 `current_figures/FIGURE_MANIFEST.json` lists dimensions and construction modes;
@@ -6,7 +27,7 @@ the input manifest verifies the actual panel, table and drawing files.
 `current_figures/SOURCE_ORIGINS.json` records their source locations. Those
 historical location labels are not runtime dependencies.
 
-| Target | Current content | Construction |
+| Target | November content | Construction |
 |---|---|---|
 | `fig1` | Patient-level workflow; equal, random-effects and individual shrinkage summaries | Schematic artwork; positions are illustrative, not fitted biological data. |
 | `fig2` | Gaussian null rejection, patient duplication, individual patient cell counts | Compose saved Origin panels. Eight patients and 2,000 cohorts per Gaussian allocation; RNA counts include unavailable records explicitly. |
@@ -17,38 +38,8 @@ historical location labels are not runtime dependencies.
 | `figs1` | Detection-matched gene comparisons and LILRB4's position | Compose saved Origin panels from the later A1 analysis. |
 | `figs2` | Unequal-yield native memento comparison | Plot saved summary values from the later 1,500-cohort extension. |
 
-Complete captions are in [captions](captions/). The individual source tables,
+November captions are in [captions](captions/). The individual source tables,
 panel plans and numerical values are provided in
 [current_figures](current_figures/). Counts, covariance adjustments, targets
 and limits should be read with those captions; the figure commands do not
 re-estimate them.
-
-## Three distinct reproduction tasks
-
-1. **Compose the current artwork:** `python reproduce.py all`. Origin-exported
-   vector panels are placed into the final layout; the Origin application is
-   not required. This does not recalculate the panel from observations.
-2. **Inspect or replot saved data:** use the supplied source tables and panel
-   plans. The author-editable Origin projects are supplied separately; this
-   repository does not pretend that PDF composition is an editable Origin fit.
-3. **Recompute analyses:** follow [ARCHIVES.md](ARCHIVES.md) and the
-   [RNA workflow](workflows/rna/README.md). Full S1/S2 workflows are supplied
-   as manuscript supplements, separately from core DOI 24015713.
-
-The historical tables in `data/count_pilot` and old records under `historical`
-are retained for traceability. Current figure commands do not read the pilot
-tables. Older figure scripts remain available through Git history.
-
-## Interpretation
-
-Equal-patient means and Fisher-scale random-effects means have different
-targets. Patient-wise sign controls are zero-population-mean experiments, not
-individual-patient sharp nulls. Cell selection can change the fitted
-population and scores; the RNA and simulation gating shifts do not prove a
-causal biological mechanism. The software's patient-count reporting defaults
-are result-informed choices rather than validated adequacy thresholds.
-
-The 15-gene RNA list and its source attribution remain in
-[the signature workflow](workflows/rna/signature/). Raw GEO expression
-matrices are not included. No statistical results are changed by the present
-documentation and figure-entry repair.

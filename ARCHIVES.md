@@ -9,7 +9,7 @@ separate from generating new simulated cohorts or fitting the raw RNA data.
 | Run and verify the manuscript workflow | [Snakemake guide](workflows/h/README.md), [public API example](workflows/h/public_api_example.py) | From verified GEO inputs to patient effects and figures. The guide includes locked dependencies and lists the available simulation targets. |
 | Inspect the simulation plan | [Protocol DOI 10.5281/zenodo.24010816](https://doi.org/10.5281/zenodo.24010816) | Protocol 2.0.0, publicly archived before the formal count simulations. This is a protocol, not the completed results. |
 | Recompute reports from stored formal simulations | [Results DOI 10.5281/zenodo.24015713](https://doi.org/10.5281/zenodo.24015713) | Five ZIPs listed below; 293 conditions and 3,302,000 cohorts. Includes the balanced native benchmark and 15-gene RNA analyses. |
-| Rebuild current manuscript artwork | [Current figure guide](FIGURES.md) | Current repository targets use the revised figure sources. The 6 November archive preserves earlier layouts. |
+| Rebuild figures | [Figure guide](FIGURES.md) | Select the December workflow or the historical November layouts. |
 | Refit the public RNA cohorts | [RNA instructions](workflows/rna/README.md) | GEO downloads, extraction, fitting and verification. Raw GEO matrices are obtained separately. |
 | Reproduce the later gene controls | `Supplementary_Data_S1.zip`, submitted with the manuscript | Detection-matched gene controls; not included in results DOI 24015713. |
 | Reproduce the later unequal-yield native benchmark | `Supplementary_Data_S2.zip`, submitted with the manuscript | Three scenarios of 500 cohorts each; not included in results DOI 24015713 or the 293-condition formal count study. |
@@ -17,6 +17,21 @@ separate from generating new simulated cohorts or fitting the raw RNA data.
 The [historical archive 23032874](https://doi.org/10.5281/zenodo.23032874)
 contains the earlier Gaussian and targeted count results. Cite the specific DOI
 for the later results and for the simulation protocol.
+
+## December submission
+
+The v3.0 design and code were locked locally and verified by hash before formal draws. Formal execution began before the protocol was publicly archived at [10.5281/zenodo.24979657](https://doi.org/10.5281/zenodo.24979657). The public record contains the protocol. The 25 supplementary archives accompany the manuscript separately. See the [README](README.md) for the five inputs used by the combined run.
+
+| Supplement | Material and scope |
+| --- | --- |
+| S1 | Detection-matched gene controls in three cohorts. |
+| S2 | Native memento benchmark with unequal cell yields, 500 cohorts in each of three scenarios. |
+| S3 | Gene-pair screen, cell states, score sensitivity, gating, patient diagnostics and external blood controls. Read `Reproduce/README.md` for the offline checks, inputs and separate analysis steps. `G_doublets/` reports sensitivity to predicted doublets. |
+| S4 | Locally verified v3.0 protocol, execution records and original summary tables. The interval comparison has 86 completed designs and four additional reference estimates that reached the precision cap. The independent validation has 126 designs. |
+| S5 | Prespecified reference pairs in an independent lung tumour cohort (GSE127465). |
+| S6 | Figure 5E–F sources, random-slope sensitivity and Windows process diagnostics. `Revision_tables/` reconciles benchmark results across S4, S7 and S8, timing tasks and shared blood controls. `Planning/` and `Lineage/` contain post hoc analyses. |
+| S7 | Linux scCOSMiX rerun on the same benchmark inputs. Use this run for inference. |
+| S8 | Reassessment of the 5,500 saved BOBYQA fits under a rule that retains testable singular fits. The empirical screen in S3 kept the original rule. |
 
 ## Obtain and verify the published results
 
@@ -85,8 +100,8 @@ python -B reporting/render_final_figures.py --protocol protocol --run run --out 
 ```
 
 These commands read stored results and rebuild the **6 November 2026 reports
-and figure layouts**. Use this repository's current figure targets for the
-later manuscript artwork. Recreating these reports does not refit the millions
+and figure layouts**. See the figure guide for the 9 November layouts and the
+December revision. Recreating these reports does not refit the millions
 of simulated datasets. A fresh formal run requires the archived runner
 instructions, original protocol verification, compatible dependencies and CUDA;
 see `protocol/runner/RUNNER.md`. Use a fresh output location and keep the stored

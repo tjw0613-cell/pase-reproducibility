@@ -10,3 +10,12 @@ verification_report.json
 current_figures/__pycache__/
 downloads/
 .snakemake/
+/inputs/
+*.zip
+*.tar
+*.tar.gz
+*.rds
+*.h5ad
+*.h5
+*.mtx.gz
+.env

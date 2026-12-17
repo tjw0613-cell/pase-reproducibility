@@ -1,83 +1,108 @@
-# PASE manuscript reproduction
+# Reproduce PASE with Snakemake
 
-Reproduce the PASE analyses from GEO counts and published simulation results,
-or rebuild the manuscript's saved figure layouts. For the reusable
-`pase.associate()` package, see the separate
-[software repository](https://github.com/tjw0613-cell/pase-software).
+**Workflow [workflow-v3.0.0](https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.0)** · [PASE 1.2.0](https://pypi.org/project/pase-framework/1.2.0/) · [Simulation protocol 3.0](https://doi.org/10.5281/zenodo.24979657)
 
-## Choose a task
+Use the **RNA refit** to reproduce the three HNSCC cohorts from GEO. Use the **public protocol check** to run eight small simulation checks. Both routes work without manuscript supplements. To regenerate one full simulation condition and rebuild selected manuscript figures and tables, use the **combined run** with five supplementary ZIP files.
 
-| Task | Start here |
-|---|---|
-| Run the analysis and figure workflow | [Snakemake and locked environments](workflows/h/README.md). |
-| Refit the main analysis through the public API | Run `snakemake --cores 3 api` or follow the [example instructions](workflows/h/README.md#reproduce-the-main-result-with-the-public-api). |
-| Rebuild Figures 1–6 and S1–S2 | The commands below; all required figure inputs are included. |
-| Inspect each panel's source and construction | [FIGURES.md](FIGURES.md) and [current_figures](current_figures/). |
-| Recompute the completed 293-condition simulation or balanced count benchmark | [ARCHIVES.md](ARCHIVES.md), using results DOI [24015713](https://doi.org/10.5281/zenodo.24015713). |
-| Read the protocol archived before the formal simulation | Protocol DOI [24010816](https://doi.org/10.5281/zenodo.24010816). |
-| Rerun the primary RNA analysis from GEO counts | [RNA download and analysis guide](workflows/rna/README.md). |
-| Rerun the later detection-matched controls or unequal-yield memento extension | See the Supplementary Data S1 and S2 entries in [ARCHIVES.md](ARCHIVES.md). |
+## 1. Get the tagged code and install the locked environment
 
-## Install
+Run the commands in order from a short, writable path. Use 64-bit CPython 3.13.7. The lock includes Snakemake and the public PASE wheel. All commands below start in the repository root after cloning.
 
-Clone this repository and use Python 3.11 or later. These commands use the new
-environment's Python directly, so environment activation is unnecessary.
+```sh
+git clone --branch workflow-v3.0.0 --single-branch https://github.com/tjw0613-cell/pase-reproducibility.git
+cd pase-reproducibility
+```
 
 **Windows PowerShell**
 
 ```powershell
-git clone https://github.com/tjw0613-cell/pase-reproducibility.git
-cd pase-reproducibility
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe reproduce.py verify
-.\.venv\Scripts\python.exe reproduce.py all
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r environment.lock
+.\.venv\Scripts\python.exe -m pip check
+$env:Path = (Resolve-Path .\.venv\Scripts).Path + ";" + $env:Path
 ```
 
-**macOS / Linux**
+**Linux x86-64**
 
-```bash
-git clone https://github.com/tjw0613-cell/pase-reproducibility.git
-cd pase-reproducibility
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python reproduce.py verify
-.venv/bin/python reproduce.py all
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r workflows/h/bootstrap-linux-py313.txt
+python -m pip install --require-hashes --no-build-isolation -r environment.lock
+python -m pip check
 ```
 
-With that environment activated, `python reproduce.py fig3` rebuilds one
-figure; `python reproduce.py figs2` builds Supplementary Figure S2. Use
-`--output-dir "my figures"` to select another output directory. `make fig3`
-is an optional equivalent. `all-ready` remains an alias for `all`.
+Check the installed interpreter and the release files before running analyses. See the [Docker instructions](workflows/h/README.md) for the pinned Linux base image.
 
-## What the figure commands do
+```sh
+python -c "import sys, importlib.metadata as m; print(sys.executable, sys.version, m.version('pase-framework'), m.version('snakemake'))"
+python scripts/verify_release.py
+```
 
-Figures 2–6 and S1 are **vector compositions of saved Origin data panels**.
-Their inputs and source tables are included. Figure 1 is redrawn from its
-fixed schematic coordinates, and Figure S2 is plotted from its saved unequal-yield benchmark
-table. The commands produce PDF, PNG and TIFF files plus an output record.
-They do not refit models, rerun the simulation or launch Origin. Editing
-panel data in Origin requires the separate editable artwork supplied to the
-authors. See [FIGURES.md](FIGURES.md) for the distinction between panel
-recomposition, plotting saved estimates and recomputing analyses.
+## 2. Refit the RNA analysis from GEO to a figure
 
-Figure inputs are checked against SHA-256 manifests before use.
-`python scripts/check_delivery.py` checks a relocated copy, including Figures
-3/4, all eight PDF outputs and input-tampering protection. GitHub Actions runs
-the checks on Linux, macOS and Windows; the status of each actual run is shown
-in [Actions](https://github.com/tjw0613-cell/pase-reproducibility/actions).
-Use the `rna` Snakemake target to verify freshly extracted data and fits.
+```sh
+python -m snakemake rna --cores 3
+```
 
-## Versions and citation
+Snakemake downloads six GEO files (about 1.45 GB) for GSE234933, GSE181919 and GSE310797, verifies the extracted members by SHA-256, constructs myeloid count matrices and fits the depth-adjusted associations. The [public API example](workflows/h/public_api_example.py) checks the patient estimates and cohort summaries. The workflow draws a diagnostic figure from the refit.
 
-See [VERSION_MAP.md](VERSION_MAP.md) for the manuscript, software, protocol,
-result archive and later supplementary analyses. The old DOI
-[23032874](https://doi.org/10.5281/zenodo.23032874) is a historical archive;
-it is not the current core-results entry point. Cite the version-specific DOI
-for the materials actually used, and the commit or release of this figure
-repository when reproducing its artwork.
+| Output under `outputs/workflow/` | What to inspect |
+| --- | --- |
+| `geo/<accession>/input_receipt.json` | Input checks and, for new downloads, source URLs |
+| `counts/<accession>/` | Reconstructed counts |
+| `api/` and `rna/` | API checks and refitted associations for 82 patients |
+| `rna_figures/refitted_primary_rna.pdf` | Plot drawn directly from the refit |
 
-Source code is MIT licensed. Author-generated documentation and derived
-tables are CC BY 4.0. Third-party source materials retain their original
-notices; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). External GEO count
-matrices are downloaded separately and are not redistributed here.
+To reuse verified, **extracted** GEO inputs, append `--config existing_geo=/path/to/geo` to the RNA command. The [input guide](workflows/rna/README.md) describes the accession subdirectories. Keep raw data outside version control.
+
+## 3. Check the public v3.0 protocol
+
+```sh
+python scripts/check_v3_protocol.py
+```
+
+This downloads the [Zenodo protocol ZIP](https://zenodo.org/records/24979657), verifies the ZIP digest and all 83 frozen files before execution, and writes `outputs/protocol_v3/checks/verification.json`. For an offline copy use `python scripts/check_v3_protocol.py --archive /path/to/PASE_protocol_v3.0.zip --output outputs/second_check`. Each check uses a new directory. These small fixtures exercise the code without repeating the formal experiment.
+
+## 4. Rebuild selected manuscript results
+
+Obtain Supplementary Data **S3, S4, S6, S7 and S8** from the manuscript's accompanying files. Place the five intact archives in the paths below. A local submission copy supplies them in `05_Data_and_Reproducibility/`. The protocol DOI supplies only the protocol. The ZIP checks will reject a different edition.
+
+```text
+inputs/v3/Supplementary_Data_S3.zip
+inputs/v3/Supplementary_Data_S4.zip
+inputs/v3/Supplementary_Data_S6.zip
+inputs/v3/Supplementary_Data_S7.zip
+inputs/v3/Supplementary_Data_S8.zip
+```
+
+**Combined run.** The first command checks all five inputs. The next command covers GEO download, preprocessing, RNA refitting, simulation checks, regeneration of 4,000 cohorts in one condition, tables and plots. Snakemake reuses completed outputs. For a different supplement directory, replace `inputs/v3` in both commands. For cached GEO inputs, append `existing_geo=/path/to/geo` after the last assignment.
+
+```sh
+python scripts/verify_release.py --supplements inputs/v3
+python -m snakemake revision_v3 regenerate_v3 tables_v3 --cores 4 --config v3_supplements=inputs/v3 v3_fresh_reference=true
+```
+
+**Stored results only.** To skip GEO and the full condition rerun, use this command instead.
+
+```sh
+python -m snakemake quick_v3 stored_v3 figures_v3 tables_v3 --cores 4 --config v3_supplements=inputs/v3
+```
+
+| Target | Required supplementary data | Output under `outputs/workflow/v3/` |
+| --- | --- | --- |
+| `quick_v3` | S4 | `quick/verification.json` for the original launcher and fixtures |
+| `stored_v3` | S4 | `stored/verification.json` and Box 2 summaries in `b2_planning/` |
+| `regenerate_v3` | S4 | `regenerated/B2-002/verification.json` for the default signed-null condition with a known zero reference |
+| `figures_v3` | S3, S6 | `figures/Fig5_E_F.pdf` and `figures/Fig7.pdf` from stored sources |
+| `tables_v3` | S3, S4, S6, S7, S8 | `tables/verification.json` and `tables/S10/Figure_S10.pdf` |
+
+The combined run checks the stored matrix and regenerates **one** formal condition. The [target guide](workflows/v3/README.md) explains how to select another case. Repeating the full matrix, native R benchmarks and later supplementary analyses requires the separate instructions in the protocol and supplements. The Python lock covers the commands above.
+
+## Versions, data and licences
+
+The Git tag identifies this workflow. PASE 1.2.0 identifies the software package. The [v3.0 protocol](https://doi.org/10.5281/zenodo.24979657) was locked locally before formal draws and deposited publicly after the runs began. [Protocol 2.0.0](https://doi.org/10.5281/zenodo.24010816) and the [original results](https://doi.org/10.5281/zenodo.24015713) have separate version DOIs.
+
+See the [version map](VERSION_MAP.md), [figure guide](FIGURES.md), [archive guide](ARCHIVES.md) and [software repository](https://github.com/tjw0613-cell/pase-software). The historical `python reproduce.py all` command uses saved inputs for the earlier layouts.
+
+Source code is MIT licensed. Original documentation and derived tables are CC BY 4.0. [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) describe the scope and third-party terms.
