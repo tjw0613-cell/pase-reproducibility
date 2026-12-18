@@ -1,5 +1,10 @@
 # Changes
 
+## workflow-v3.0.1 (18 December 2026)
+
+- Explain how to restore the filenames for Data Files 1–28 and prepare the five inputs for the combined run.
+- Update the data index for the 30 archives. Analysis code, input checksums and dependencies are unchanged.
+
 ## workflow-v3.0.0 (17 December 2026)
 
 - Connect RNA refitting, v3 protocol and result checks, Box 2, a selected formal condition and revision figures to Snakemake.

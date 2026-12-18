@@ -16,6 +16,7 @@ repository root.
 
 ## Supply the inputs
 
+For files named Data_File_N.zip, follow the [filename instructions](../../README.md#4-rebuild-selected-manuscript-results) first.
 Place the intact Supplementary Data S3, S4, S6, S7 and S8 ZIPs in inputs/v3/,
 or set v3_supplements to their directory. quick_v3, stored_v3 and
 regenerate_v3 only require S4. figures_v3 uses S3 and S6. tables_v3 needs S3, S4, S6, S7 and S8. The workflow
@@ -37,7 +38,7 @@ See the [RNA input guide](../rna/README.md) for required paths and checksums.
 
 Use `python -m snakemake tables_v3 --cores 2 --config v3_supplements=inputs/v3` from the repository root. The workflow checks ZIP hashes, runs the S3 offline verifier and checks five S6 revision tables byte for byte against their rebuilt versions. It compares the six planning tables with relative tolerance 1e-11 and absolute tolerance 1e-14. Planning uses saved state descriptors. See `outputs/workflow/v3/tables/verification.json` and the `S10` subdirectory. The S6 README describes the separate commands for rebuilding the descriptors and the post hoc lineage controls from source data. Those tasks require raw data or external annotation inputs.
 
-The v3.0 design and code were locked locally and verified by hash before formal draws. Formal execution began before the protocol was publicly archived at [10.5281/zenodo.24979657](https://doi.org/10.5281/zenodo.24979657). The public record contains the protocol. The 25 supplementary archives accompany the manuscript separately. See the [README](../../README.md) for the five inputs used by the combined run.
+The v3.0 design and code were locked locally and verified by hash before formal draws. Formal execution began before the protocol was publicly archived at [10.5281/zenodo.24979657](https://doi.org/10.5281/zenodo.24979657). The public record contains the protocol. The revision includes 30 numbered data archives. The workflow uses the original filenames for five of them. See the [README](../../README.md) for the five inputs used by the combined run.
 
 ## Repeat a formal condition
 

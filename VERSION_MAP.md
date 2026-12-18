@@ -1,10 +1,10 @@
 # Versions and evidence
 
-[workflow-v3.0.0](https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.0) identifies this workflow. The Snakefile and the five Python modules under workflows/v3 match the 14 December workflow ZIP. This release adds the unified lock, a release verifier and an independent entry point for the public protocol.
+[workflow-v3.0.1](https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.1) identifies this workflow. The Snakefile and the five Python modules under workflows/v3 match the 14 December workflow ZIP. Version 3.0.1 documents how to restore filenames. It retains the workflow code, input hashes and locked environment of version 3.0.0.
 
-The 17 December 2026 revision has seven main figures and 29 supplementary figures. The `figures_v3` target redraws Figure 5E–F and Figure 7. The `tables_v3` target rebuilds Figure S10. The historical `reproduce.py all` command reconstructs the 9 November layouts for Figures 1–6 and S1–S2. Neither command set recreates the full December artwork.
+The 18 December 2026 revision has seven main figures and 29 supplementary figures. The `figures_v3` target redraws Figure 5E–F and Figure 7. The `tables_v3` target rebuilds Figure S10. The historical `reproduce.py all` command reconstructs the 9 November layouts for Figures 1–6 and S1–S2. Neither command set recreates the full December artwork.
 
-The v3.0 design and code were locked locally and verified by hash before formal draws. Formal execution began before the protocol was publicly archived at [10.5281/zenodo.24979657](https://doi.org/10.5281/zenodo.24979657). The public record contains the protocol. The 25 supplementary archives accompany the manuscript separately. See the [README](README.md) for the five inputs used by the combined run.
+The v3.0 design and code were locked locally and verified by hash before formal draws. Formal execution began before the protocol was publicly archived at [10.5281/zenodo.24979657](https://doi.org/10.5281/zenodo.24979657). The public record contains the protocol. The revision includes 30 numbered data archives. The workflow uses the original filenames for five of them. See the [README](README.md) for the five inputs used by the combined run.
 
 | Supplement | Material and scope |
 | --- | --- |
@@ -21,6 +21,8 @@ The v3.0 design and code were locked locally and verified by hash before formal 
 | S15–S17 | Interval validation, sparse-count variance checks and matched gene sets. |
 | S18–S20 | Random-slope diagnostics, precision planning and measurement profiles. |
 | S21–S25 | Matched random cell selection, the tumour template, reference panel, continuous state scores and selection under two adjustments. |
+| S26–S28 | Revised figures, checks of selection and precision, and the oral cancer simulation template. |
+| Data Files 29 and 30 | Within-patient permutations and the lung tumour simulation template. These two archives run separately and retain their numbered filenames. |
 
 The later supplements have their own verification scripts. See each archive's README for inputs and dependencies.
 

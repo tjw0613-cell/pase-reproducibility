@@ -1,6 +1,6 @@
 # Reproduce PASE with Snakemake
 
-**Workflow [workflow-v3.0.0](https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.0)** · [PASE 1.2.0](https://pypi.org/project/pase-framework/1.2.0/) · [Simulation protocol 3.0](https://doi.org/10.5281/zenodo.24979657)
+**Workflow [workflow-v3.0.1](https://github.com/tjw0613-cell/pase-reproducibility/tree/workflow-v3.0.1)** · [PASE 1.2.0](https://pypi.org/project/pase-framework/1.2.0/) · [Simulation protocol 3.0](https://doi.org/10.5281/zenodo.24979657)
 
 Use the **RNA refit** to reproduce the three HNSCC cohorts from GEO. Use the **public protocol check** to run eight small simulation checks. Both routes work without manuscript supplements. To regenerate one full simulation condition and rebuild selected manuscript figures and tables, use the **combined run** with five supplementary ZIP files.
 
@@ -9,7 +9,7 @@ Use the **RNA refit** to reproduce the three HNSCC cohorts from GEO. Use the **p
 Run the commands in order from a short, writable path. Use 64-bit CPython 3.13.7. The lock includes Snakemake and the public PASE wheel. All commands below start in the repository root after cloning.
 
 ```sh
-git clone --branch workflow-v3.0.0 --single-branch https://github.com/tjw0613-cell/pase-reproducibility.git
+git clone --branch workflow-v3.0.1 --single-branch https://github.com/tjw0613-cell/pase-reproducibility.git
 cd pase-reproducibility
 ```
 
@@ -66,7 +66,20 @@ This downloads the [Zenodo protocol ZIP](https://zenodo.org/records/24979657), v
 
 ## 4. Rebuild selected manuscript results
 
-Obtain Supplementary Data **S3, S4, S6, S7 and S8** from the manuscript's accompanying files. Place the five intact archives in the paths below. A local submission copy supplies them in `05_Data_and_Reproducibility/`. The protocol DOI supplies only the protocol. The ZIP checks will reject a different edition.
+The combined run needs **Data Files 3, 4, 6, 7 and 8**. These are separate from the [public protocol](https://doi.org/10.5281/zenodo.24979657). The workflow reads the original filenames shown below. Keep each ZIP intact.
+
+**Full set of manuscript files.** In the directory containing the 30 data ZIPs, the dated workflow ZIP and the accompanying guide `README_PASE_v3_reproducibility.md`, run the following commands. The conversion script ships with the data. It checks the input files and writes to a new directory.
+
+```sh
+python -B restore_original_names.py --check-only
+python -B restore_original_names.py PASE_original_names
+```
+
+The restored directory contains the workflow snapshot and the original names for Data Files 1–28. Data Files 29 and 30 have separate instructions and keep their published names. Return to the repository root. Copy just the five ZIPs listed below from `PASE_original_names` into `inputs/v3/`. If the directory already contains those verified files, skip the copy.
+
+**Only the five required ZIPs.** If you downloaded just those five files, create `inputs/v3/` and copy each `Data_File_N.zip` there as `Supplementary_Data_SN.zip`, replacing `N` with its number. For example, copy `Data_File_3.zip` as `Supplementary_Data_S3.zip`. The verification command below checks the bytes of all five files.
+
+Both routes use these paths:
 
 ```text
 inputs/v3/Supplementary_Data_S3.zip
